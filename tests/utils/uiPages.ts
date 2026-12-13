@@ -2,7 +2,7 @@ export default {
     book: 'book',
     bookStore: '/books',
     home: '/',
-    login: '/login',
-    profile: '/profile',
+    login: '/auth/sign-in',
+    profile: '/settings',
   };
   

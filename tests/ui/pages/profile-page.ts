@@ -20,7 +20,7 @@ class SearchPage {
     this.bookUserLabel = page.getByText('Understanding ECMAScript 6');
     this.gridRow1 = page.locator('div:nth-child(1) > .rt-tr > div:nth-child(2)').last();
     this.gridRow2 = page.locator('div:nth-child(2) > .rt-tr > div:nth-child(2)');
-    this.notLoggedInLabel = page.getByText('Currently you are not logged into the Book Store application, please visit the login page to enter or register page to register yourself.');
+    this.notLoggedInLabel = page.getByText('Sign in to view and update your account details.');
     this.searchField = page.getByPlaceholder('Type to search');
     this.titleHeaderLabel = page.getByText('Title');
   }

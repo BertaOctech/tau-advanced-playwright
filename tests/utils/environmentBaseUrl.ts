@@ -1,19 +1,19 @@
 export default {
     ci: {
-      prefix: 'https://demoqa',
+      prefix: 'https://qaplayground',
       suffix: '.com',
     },
     local: {
-      api: 'https://demoqa.com',
-      home: 'https://demoqa.com',
+      api: 'https://qaplayground.com',
+      home: 'https://qaplayground.com',
     },
     production: {
-      api: 'https://demoqa.com',
-      home: 'https://demoqa.com',
+      api: 'https://qaplayground.com',
+      home: 'https://qaplayground.com',
     },
     staging: {
-      api: 'https://demoqa.com',
-      home: 'https://demoqa.com',
+      api: 'https://qaplayground.com',
+      home: 'https://qaplayground.com',
     },
 };
   

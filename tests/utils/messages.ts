@@ -4,7 +4,7 @@ export default {
         duplicate: 'Book already present in the your collection!'
     },
     login: {
-        invalid: 'Invalid username or password!',
+        invalid: 'Invalid email or password. Please try again.',
     },
 };
   
