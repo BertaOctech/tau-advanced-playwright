@@ -19,5 +19,8 @@
     "@applitools/eyes-playwright": "^1.17.5",
     "@playwright/test": "^1.35.1",
     "dotenv": "^16.1.4"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
   }
 }
