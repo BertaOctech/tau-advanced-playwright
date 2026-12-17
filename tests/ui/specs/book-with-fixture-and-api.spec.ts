@@ -49,8 +49,8 @@ async function cleanBooks(userId: string, page: Page) {
  * 5. In the test file, it will execute all the commands,
  *  (cleanBooks and bookPage.goto)
  * 6. As the test ends, it goes back to the fixture
- *  and executes the first intruction after the "use"
+ *  and executes the first instruction after the "use"
  * 7. In the fixture file, executes "bookPage.addToYourCollection",
- *  passing the param definde in the describe 
+ *  passing the param defined in the describe 
  * (test.use({ isDupe: false });)
 */
