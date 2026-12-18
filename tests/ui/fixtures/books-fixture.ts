@@ -16,7 +16,7 @@ export const test = base.extend<MyFixtures & Duplicate>({
   isDupe: false, 
 
   bookPage: async ({ page, isDupe }, use) => {
-    const bookPage = await hooks.beforeEach(page, BookPage, pages.bookStorePage);
+    const bookPage = await hooks.beforeEach(page, BookPage, 'bookStore');
     
     await use(bookPage);
     

@@ -10,10 +10,10 @@ class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.loginButton = page.getByTestId('sign-in-submit');
+    this.loginButton = page.getByLabel('Sign in to SecureBank');
     this.messagePanel = page.getByTestId('sign-in-error');
-    this.password = page.getByTestId('password-input');
-    this.userName = page.getByPlaceholder('you@example.com');
+    this.password = page.getByPlaceholder('Enter password');
+    this.userName = page.getByPlaceholder('Enter username');
   }
 
   async fillEmail(email: string) {
@@ -31,8 +31,9 @@ class LoginPage {
   }
 
   async checkLoggedIn() {
+    
     await expect(this.page).toHaveURL(/.*dashboard/);
-    await expect(this.page).toHaveTitle(/Dashboard | QA Playground | QA Playground/);
+    await expect(this.page).toHaveTitle(/QA Playground - Master Automation Testing/);
   }
 
   async checkInvalidCredentials() {

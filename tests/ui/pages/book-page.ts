@@ -5,16 +5,26 @@ import pages from '../../utils/pages';
 
 class BookPage {
   readonly page: Page;
-  readonly addToYourCollectionButton: Locator;
-  readonly backToBookStoreButton: Locator;
-  readonly isbnLabel: Locator;
+  readonly mainTitle: Locator;
+  readonly reviewTransferButton: Locator;
+  readonly transferFrom: Locator;
+  readonly transferTo: Locator;
+  readonly transferAmount: Locator;
+  readonly confirmTransferButton: Locator;
+  readonly confirmedHeader: Locator;
   readonly speakingJSBook: Locator;
   readonly speakingJSBookIsbnLabel: Locator;
   readonly titleLabel: Locator;
  
   constructor(page: Page) {
     this.page = page;
-    this.addToYourCollectionButton = page.getByText('Add To Your Collection', { exact: true });
+    this.mainTitle = page.getByTestId('transfer-page-title');
+    this.transferFrom = page.getByTestId('transfer-from-select');
+    this.transferTo = page.getByTestId('transfer-to-select');
+    this.transferAmount = page.getByTestId('transfer-amount-input');
+    this.reviewTransferButton = page.getByTestId('review-transfer-btn');
+    this.confirmTransferButton = page.getByTestId('confirm-transfer-btn');
+    this.confirmedHeader = page.getByTestId('transfer-success-heading');
     this.backToBookStoreButton = page.getByText('Back To Book Store', { exact: true });
     this.isbnLabel = page.locator('#ISBN-wrapper').nth(1);
     this.speakingJSBook = page.getByText('Speaking JavaScript', { exact: true });
@@ -23,12 +33,18 @@ class BookPage {
   }
 
   async goto(isbn: string) {
-    const params = { book: isbn };
-    const url = buildUrl(pages.bookStorePage, params);
+    //const params = { book: isbn };
+    const params = { };
+    const url = buildUrl('bookStore', params);
     await this.page.goto(url);
   }
 
   async addToYourCollection(isDupe?: boolean) {
+    await this.transferFrom.click();
+    await this.page.getByTestId('transfer-from-option').filter({ hasText: 'Everyday Checking' }).click();
+    await this.transferTo.click();
+    await this.page.getByTestId('transfer-to-option').filter({ hasText: 'High-Yield Savings' }).click();
+    await this.transferAmount.fill('100');
     if (isDupe) {
       let dialogMessage: string;
   
@@ -38,11 +54,15 @@ class BookPage {
           await dialog.accept();
         });
     }
-    await this.addToYourCollectionButton.click();
+    await this.reviewTransferButton.click();
+    await expect(this.confirmTransferButton).toBeEnabled();
+    await this.confirmTransferButton.click();
+    await expect(this.confirmedHeader).toHaveText('Transfer Successful');
   }
 
   async checkSpeakingJSIsbn() {
-    await expect (this.speakingJSBookIsbnLabel).toBeVisible();
+    //await expect (this.speakingJSBookIsbnLabel).toBeVisible();
+    await expect (this.mainTitle).toHaveText('Transfer Money');
   }
 
   async checkTitle(title: string) {

@@ -6,12 +6,12 @@ import pages from '../../utils/pages';
 let bookPage: BookPage;
 
 test.beforeEach(async ({ page }) => {
-    bookPage = await hooks.beforeEach(page, BookPage, pages.bookStorePage);
+    bookPage = await hooks.beforeEach(page, BookPage, 'bookStore');
 });
   
 test.describe('Books - Dynamic Page Object Model', () => {
     test('Add brand new book', async () => { 
-        await bookPage.clickAtSpeakingJSBook();
+        //await bookPage.clickAtSpeakingJSBook();
         await bookPage.checkSpeakingJSIsbn();
     });
 });

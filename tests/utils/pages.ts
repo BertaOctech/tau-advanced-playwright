@@ -1,6 +1,6 @@
 export default {
-  bookStorePage: 'bookStore',
+  bookStorePage: '/bank/transfer',
   homePage: 'home',
-  loginPage: 'login',
+  loginPage: '/bank/login',
   profile: 'profile',
 };

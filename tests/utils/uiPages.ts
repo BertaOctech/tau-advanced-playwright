@@ -1,8 +1,8 @@
 export default {
-    book: 'book',
-    bookStore: '/books',
+    book: '/bank/transfer',
+    bookStore: '/bank/transfer',
     home: '/',
-    login: '/auth/sign-in',
+    login: '/bank/login',
     profile: '/settings',
   };
   

@@ -11,9 +11,10 @@ export default defineConfig({
   workers: undefined,
   reporter: 'html',
   // timeout: 5000,
+  outputDir: './test-results',
   use: {
     storageState: 'storageState.json',
-    trace: 'on',
+    trace: 'retain-on-failure',
     baseURL: process.env.ENV === 'production' 
       ? baseEnvUrl.production.home
       : process.env.ENV === 'staging' 
